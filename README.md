@@ -1,6 +1,6 @@
-===============================================
-Get Matching Person Names  —  README (Single File)
-===============================================
+==============================
+Get Matching Person Names 
+==============================
 
 Project overview
 ----------------
@@ -8,7 +8,7 @@ This project is an AI-based name-matching system that finds the most similar nam
 from a CSV dataset when a user enters a name. It uses sentence-transformer embeddings
 and cosine similarity. A Streamlit UI is included for easy interactive testing.
 
-Project files (place these in one project folder)
+Project files 
 ------------------------------------------------
 get_matching_names/
 ├── data/
@@ -17,9 +17,9 @@ get_matching_names/
 ├── utils.py                 <-- core helper functions (load, embed, search)
 ├── app.py                   <-- Streamlit web app
 ├── requirements.txt         <-- dependencies
-└── README.md (this file)    <-- documentation (you are here)
+└── README.md                <-- documentation 
 
-requirements.txt (paste this into your requirements.txt file)
+requirements.txt 
 --------------------------------------------------------------
 pandas>=1.1.0
 numpy>=1.19.0
@@ -52,24 +52,6 @@ Step-by-step installation and run (Windows / Linux)
 
    - This installs sentence-transformers (and its torch dependency), pandas, streamlit, numpy.
    - The first time sentence-transformers is used it will download the small model (~tens of MB).
-
-Prepare the dataset
--------------------
-- Place your CSV file at: data/names.csv
-- CSV MUST have header `name`, for example:
-
-  name
-  Geetha
-  Gita
-  Gitu
-  Geeta
-  Sita
-  Seetha
-  Rahul
-  Ayesha
-  ...
-
-- If you already have a large CSV, copy it into data/names.csv.
 
 How the project stores/cache embeddings
 --------------------------------------
@@ -148,31 +130,10 @@ File responsibilities (quick reference)
 - app.py         : Streamlit web app that uses functions in utils.py
 - requirements.txt: list of Python packages to install
 
-Example minimal contents of utils.py (for reference)
-----------------------------------------------------
-(Your project already has utils.py; below is what it provides)
-- load_names_from_csv(csv_path) -> list of unique names
-- get_embeddings(names, model_name, cache_path) -> (model, embeddings)
-- find_topk_similar(query, names, model, embeddings, top_k) -> list[(name, score)]
-- display_results(query, results) -> prints in console
-
 Security and privacy
 ---------------------
 - Everything runs locally. No external APIs are called at runtime.
 - Model downloads happen at install/first-run and are cached on your machine.
-
-Extending the project
----------------------
-- Add phonetic matching (Double Metaphone / Soundex) and combine with embedding score.
-- Replace NumPy search with FAISS for large-scale datasets.
-- Add CSV upload in Streamlit UI to dynamically change dataset from browser.
-
-Contact / Notes
----------------
-If you want, I can generate a single zip of the full project (including data/names.csv,
-main.py, utils.py, app.py, requirements.txt) ready for upload into PyCharm — tell me and
-I will prepare it.
-
 👨‍💻 Author:
 Sudhansu Parida
 Data Science & AI Enthusiast
